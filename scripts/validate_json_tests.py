@@ -137,8 +137,8 @@ def validate_file(filepath):
         preview = value[:60] + ("..." if len(value) > 60 else "")
         errors.append(f"  {path}: Có khoảng trắng kép (double spaces) trong giá trị → \"{preview}\"")
 
-    # FR-4: Required 'type' in turns
-    errors.extend(check_turns_type(data))
+    # FR-4: Required 'type' and 'request' in turns
+    errors.extend(check_turns_required_fields(data))
 
     # FR-5: Required 'tags' in invocations
     errors.extend(check_invocations_tags(data))
