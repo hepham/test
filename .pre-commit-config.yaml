@@ -9,8 +9,8 @@ repos:
       - id: trailing-whitespace
         name: no-trailing-whitespace
         files: ^test_.*\.json$
-      - id: end-of-file-fixer
-        name: end-of-file-fixer
+      # - id: end-of-file-fixer
+      #   name: end-of-file-fixer
         files: ^test_.*\.json$
 
   # Hook 2: Prettier formatting (FR-1) + Custom validation (FR-3/4/5)

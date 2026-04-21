@@ -12,7 +12,7 @@
   "turns": [
     {
       "type": "ROOT",
-      "request": "Cho tôi biết các chế độ có sẵn trên máy rửa bát.",
+      "request": "Cho tôi biết các chế độ có sẵn trên máy bát.",
       "request_en": "Tell me about the available mode on the dishwasher.",
       "invocations": [
         {

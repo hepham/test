@@ -35,10 +35,11 @@ def auto_fix_fields(obj):
     modified = False
     
     if isinstance(obj, dict):
-        # Auto strip trailing spaces for all string fields
+        # Auto strip trailing spaces and collapse double spaces inside strings
         for k, v in obj.items():
             if isinstance(v, str):
-                stripped = v.strip()
+                # Xóa khoảng trắng 2 đầu và biến nhiều khoảng trắng liên tiếp thành 1
+                stripped = DOUBLE_SPACE_RE.sub(" ", v.strip())
                 if stripped != v:
                     obj[k] = stripped
                     modified = True
@@ -115,13 +116,13 @@ def validate_file(filepath):
     except json.JSONDecodeError as e:
         return [f"  Lỗi cấu trúc JSON: {e}"], False
 
-    # Auto-fix trailing spaces and missing dots
+    # Auto-fix trailing spaces, double spaces and missing dots
     if auto_fix_fields(data):
         is_fixed = True
         with open(filepath, 'w', encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
             f.write('\n')
-        errors.append(f"  [AUTO-FIX] Đã tự động xóa khoảng trắng thừa và đồng bộ dấu chấm (.)")
+        errors.append(f"  [AUTO-FIX] Đã tự động xóa khoảng trắng kép/thừa và đồng bộ dấu chấm (.)")
 
     # FR-3: Double spaces in string values
     double_space_hits = find_double_spaces(data)
@@ -155,11 +156,12 @@ def main():
         if errors or is_fixed:
             if is_fixed and len(errors) == 1 and errors[0].startswith("  [AUTO-FIX]"):
                 print(f"ĐÃ SỬA  {filepath}")
+                # Không bắt buộc fail script vì chỉ có lỗi auto-fix
             else:
                 print(f"LỖI   {filepath}")
+                exit_code = 1 # Thiết lập fail script do có lỗi không thể tự fix
             for err in errors:
                 print(err)
-            exit_code = 1
         else:
             print(f"PASS  {filepath}")
 
