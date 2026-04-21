@@ -11,7 +11,7 @@ repos:
         files: ^test_.*\.json$
       # - id: end-of-file-fixer
       #   name: end-of-file-fixer
-        files: ^test_.*\.json$
+        # files: ^test_.*\.json$
 
   # Hook 2: Prettier formatting (FR-1) + Custom validation (FR-3/4/5)
   - repo: local
