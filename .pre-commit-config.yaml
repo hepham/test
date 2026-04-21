@@ -1,0 +1,31 @@
+# Pre-commit hooks for JSON test file quality gate
+# Runs: Prettier formatting → trailing whitespace → custom JSON validation
+
+repos:
+  # Hook 1: Trailing whitespace & end-of-file (FR-2)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        name: no-trailing-whitespace
+        files: ^test_.*\.json$
+      - id: end-of-file-fixer
+        name: end-of-file-fixer
+        files: ^test_.*\.json$
+
+  # Hook 2: Prettier formatting (FR-1) + Custom validation (FR-3/4/5)
+  - repo: local
+    hooks:
+      - id: prettier-json
+        name: prettier-json
+        entry: npx prettier --write
+        language: system
+        files: ^test_.*\.json$
+        types: [json]
+
+      - id: validate-json-tests
+        name: validate-json-tests
+        entry: python scripts/validate_json_tests.py
+        language: system
+        files: ^test_.*\.json$
+        types: [json]

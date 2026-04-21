@@ -1,0 +1,11 @@
+{
+  "track_id": "json-precommit-check_20260421",
+  "type": "feature",
+  "status": "new",
+  "priority": "medium",
+  "depends_on": [],
+  "estimated_hours": 2,
+  "created_at": "2026-04-21T11:37:09+07:00",
+  "updated_at": "2026-04-21T11:37:09+07:00",
+  "description": "Thêm pre-commit hook kiểm tra chất lượng file JSON test: prettier format, no trailing spaces, no double spaces, required fields (type, tags)"
+}
