@@ -69,18 +69,25 @@ def auto_fix_fields(obj):
     return modified
 
 
-def check_turns_type(data):
-    """FR-4: Every object in turns[] must have a non-empty 'type' field."""
+def check_turns_required_fields(data):
+    """FR-4: Every object in turns[] must have non-empty 'type' and 'request' fields."""
     errors = []
     turns = data.get("turns", [])
     for i, turn in enumerate(turns):
         if not isinstance(turn, dict):
             errors.append(f"  turns[{i}]: Không phải là một object (dictionary)")
             continue
+        
         if "type" not in turn:
             errors.append(f"  turns[{i}]: Thiếu trường 'type'")
         elif not turn["type"]:
             errors.append(f"  turns[{i}]: Trường 'type' không được để trống")
+            
+        if "request" not in turn:
+            errors.append(f"  turns[{i}]: Thiếu trường 'request'")
+        elif not turn["request"]:
+            errors.append(f"  turns[{i}]: Trường 'request' không được để trống")
+            
     return errors
 
 
