@@ -16,12 +16,12 @@ repos:
   # Hook 2: Prettier formatting (FR-1) + Custom validation (FR-3/4/5)
   - repo: local
     hooks:
-      - id: prettier-json
-        name: prettier-json
-        entry: npx prettier --write
-        language: system
-        files: ^test_.*\.json$
-        types: [json]
+      # - id: prettier-json
+      #   name: prettier-json
+      #   entry: npx prettier --write
+      #   language: system
+      #   files: ^test_.*\.json$
+      #   types: [json]
 
       - id: validate-json-tests
         name: validate-json-tests

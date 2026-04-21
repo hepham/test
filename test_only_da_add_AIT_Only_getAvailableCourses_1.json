@@ -1,0 +1,38 @@
+{
+  "info": {
+    "locale": "vi-VN",
+    "device": "default",
+    "tags": [
+      "SA_training"
+    ],
+    "version": "1.0.0",
+    "agentic": true,
+    "tla_planning": true
+  },
+  "turns": [
+    {
+      "type": "ROOT",
+      "request": "Cho tôi biết các chế độ có sẵn trên máy rửa bát.",
+      "request_en": "Tell me about the available mode on the dishwasher.",
+      "invocations": [
+        {
+          "id": "agent_call_0_0",
+          "tags": [
+            "callHomeAI"
+          ],
+          "agent_id": "HomeAgent",
+          "is_root": true,
+          "request": "turns[0].request",
+          "response": {
+            "type": "reporting",
+            "nlg": "Đây là các chế độ có sẵn ạ.",
+            "nlg_en": "These are the available modes."
+          }
+        }
+      ],
+      "response": {
+        "nlg": "agent_call_0_0.response.nlg"
+      }
+    }
+  ]
+}
